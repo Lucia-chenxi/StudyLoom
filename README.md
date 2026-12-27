@@ -2,7 +2,7 @@
 
 把一组课程视频整理成每天能学完的清单。电脑端可以一边看课、一边提问和记笔记，手机端保留视频与笔记。只想试一下时，打开课程库里的「试学示例课」。
 
-[下载 Mac 版（Apple 芯片）](https://github.com/Lucia-chenxi/StudyLoom/releases/download/v1.0.0/StudyLoom-v1.0.0-macOS-arm64.zip) · [下载 Windows x64 版](https://github.com/Lucia-chenxi/StudyLoom/releases/download/v1.0.0/StudyLoom-v1.0.0-windows-x64.zip) · [试学摄影示例](https://github.com/Lucia-chenxi/StudyLoom/releases/download/v1.0.0/StudyLoom-Photography.zip) · [所有版本](https://github.com/Lucia-chenxi/StudyLoom/releases)
+[下载 Mac 版（Apple 芯片）](https://github.com/Lucia-chenxi/StudyLoom/raw/abe21837266df21dbd0cafe9aa685e66dfe2d24a/v1.0.0/StudyLoom-v1.0.0-macOS-arm64.zip) · [下载 Windows x64 版](https://github.com/Lucia-chenxi/StudyLoom/raw/abe21837266df21dbd0cafe9aa685e66dfe2d24a/v1.0.0/StudyLoom-v1.0.0-windows-x64.zip) · [试学摄影示例](https://github.com/Lucia-chenxi/StudyLoom/raw/abe21837266df21dbd0cafe9aa685e66dfe2d24a/v1.0.0/StudyLoom-Photography.zip) · [版本说明与校验值](https://github.com/Lucia-chenxi/StudyLoom/releases/tag/v1.0.0)
 
 免安装试学请完整解压摄影示例，打开 `index.html`。Mac 版已在 Apple 芯片电脑上实测。Windows 版已交叉编译，手机端已在浏览器中模拟测试，两者尚未在真机上验证。
 
