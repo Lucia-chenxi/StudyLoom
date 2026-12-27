@@ -1,0 +1,3 @@
+8ffd260d6710be9f84a6e73d755165eca4c49e5b1ee2e6b420e3a398f617ec17  StudyLoom-v1.0.0-macOS-arm64.zip
+056ba283a107b54386d64dc2d052f21dc22348e4b7ea49e7f9fa7cb9a3661a65  StudyLoom-v1.0.0-windows-x64.zip
+7f37e8f424dc26f9345ef9b51977fdad6cc094b7dfffb8b45fa5ede2efa32fb7  StudyLoom-Photography.zip
