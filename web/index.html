@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="light">
+<title>学习工坊 · StudyLoom</title>
+<style>{{CSS}}</style></head><body>
+<svg aria-hidden="true" class="defs"><defs id="symbols"></defs></svg>
+<div id="shell">
+ <div class="appbar"><div class="barwrap">
+  <div class="palette" role="group" aria-label="主题配色"></div>
+  <span class="stroke"></span>
+  <button id="toLibrary" hidden><svg class="i back" aria-hidden="true"><use href="#i-back"/></svg>课程库</button>
+  <div id="wordmark">学习工坊 <small>StudyLoom</small></div>
+  <div class="spacer"></div>
+  <button id="session" hidden>手机已开启</button>
+  <button id="agents" class="soft" hidden><svg class="i codex" aria-hidden="true"><use href="#i-codex"/></svg><span>连接 Agent</span></button>
+  <button class="primary importButton" hidden><svg class="i plus" aria-hidden="true"><use href="#i-plus"/></svg>导入课程</button>
+ </div></div>
+ <div id="library" class="wrap" hidden>
+  <div id="hero"><div class="herotext">
+   <div class="eyebrow"><svg class="i book" aria-hidden="true"><use href="#i-book"/></svg><span id="heroLabel"></span></div>
+   <h1 id="heroTitle"></h1><p id="heroText"></p>
+   <div class="rowcta"><button id="heroAction" class="primary"></button><button class="startDemo" id="tryDemo">试学示例课 <svg class="i arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+  </div><div class="heroart">{{BOOK}}</div></div>
+  <div id="draftShelf" hidden><h2>待确认的课程</h2><div id="drafts"></div></div>
+  <div class="shelfbar"><h2>我的课程<span id="totalCourses"></span></h2><div class="spacer"></div>
+   <button id="dataFolder"><svg class="i folder" aria-hidden="true"><use href="#i-folder"/></svg>本地资料</button>
+  </div>
+  <div id="shelf"></div>
+ </div>
+ <div id="catalog" hidden>
+  <header><div class="wrap cover">
+  <div class="text">
+   <div class="brand" id="courseTop"></div><h1 id="courseName"></h1>
+   <p id="courseInfo"></p>
+   <div class="meter"><button class="primary" id="resume"><svg class="i play" aria-hidden="true"><use href="#i-play"/></svg><span>开始学习</span></button><div class="track"><span></span></div><span id="count"></span></div>
+  </div><div id="catalogArt"></div>
+  </div></header>
+  <div class="daybar"><div class="wrap days"><span>课程专题</span><nav aria-label="跳至专题"></nav></div></div>
+  <main class="wrap">
+   <div class="listtools"><button id="plan" aria-expanded="false"></button><span id="today"></span><span class="spacer"></span>
+    <button id="editPlan"><svg class="i note" aria-hidden="true"><use href="#i-note"/></svg>调整计划</button><button id="materials"><svg class="i folder" aria-hidden="true"><use href="#i-folder"/></svg>资料</button>
+    <button id="marks"><svg class="i book" aria-hidden="true"><use href="#i-book"/></svg>笔记</button><button id="toPhone"><svg class="i phone" aria-hidden="true"><use href="#i-phone"/></svg>手机学习</button>
+    <button id="export"><svg class="i download" aria-hidden="true"><use href="#i-download"/></svg>导出网页</button>
+   </div>
+   <div id="schedule" hidden><p></p><div></div></div>
+   <div id="sections"></div>
+   <footer><div id="footnote"></div>
+   <button id="files" aria-pressed="false"><svg class="i folder" aria-hidden="true"><use href="#i-folder"/></svg><span>显示原文件名</span></button></footer>
+  </main>
+ </div>
+</div>
+<div id="studio" tabindex="-1" role="dialog" aria-modal="true" aria-label="播放课程" hidden>
+ <div class="topbar"><div class="palette" role="group" aria-label="主题配色"></div><span class="stroke"></span>
+  <button id="back"><svg class="i back" aria-hidden="true"><use href="#i-back"/></svg>课程清单</button><span id="lessonNo"></span><h2 id="lessonName"></h2><span class="mobilepass"></span>
+  <div class="modes" role="group" aria-label="侧栏布局">
+   <button data-mode="video" title="收起侧栏，全屏看课"><svg class="i video" aria-hidden="true"><use href="#i-video"/></svg>仅视频</button>
+   <button data-mode="notes" title="只显示课程笔记"><svg class="i note" aria-hidden="true"><use href="#i-note"/></svg>课程笔记</button>
+   <button data-mode="chat" title="只显示 Codex"><svg class="i codex" aria-hidden="true"><use href="#i-codex"/></svg>Codex</button>
+   <button data-mode="both" title="同时显示对话和笔记"><svg class="i panel" aria-hidden="true"><use href="#i-panel"/></svg>同时显示</button>
+  </div>
+ </div>
+ <div class="workspace">
+  <div class="cinema">
+   <div class="screen">
+    <div class="movie">
+     <video playsinline preload="metadata" aria-label="课程视频"></video>
+     <img hidden id="still" alt="">
+     <div class="err" hidden>无法打开本地视频，请检查课程库。<div></div><button id="retryVideo">重新加载</button></div>
+    </div>
+    <div class="tools">
+     <input id="timeline" type="range" min="0" step="0.1" value="0" aria-label="播放进度">
+     <span id="preview" hidden></span>
+     <div class="controls">
+      <button id="prev" aria-label="上一课" title="上一课"><svg class="i prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button id="play" aria-label="播放" title="播放或暂停（空格）"><svg class="i play" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button id="next" aria-label="下一课" title="下一课"><svg class="i next" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <span class="clock"><span id="elapsed">00:00</span> / <span id="total">00:00</span></span>
+      <span id="round"></span>
+      <span class="spacer"></span>
+      <div class="audio"><button id="mute" aria-label="静音或取消静音" title="静音或取消静音"><svg class="i vol" aria-hidden="true"><use href="#i-vol"/></svg></button><input type="range" min="0" max="1" value="1" step="0.01" id="volume" aria-label="音量"></div>
+      <div class="rate"><select id="speeds" aria-label="播放速度"><option value="1">1×</option><option value="1.5" selected>1.5×</option><option value="2">2×</option></select><svg class="i down" aria-hidden="true"><use href="#i-down"/></svg></div>
+      <button id="full" title="全屏看课或返回（F）" aria-label="全屏看课或返回"><svg class="i full" aria-hidden="true"><use href="#i-full"/></svg></button>
+     </div>
+    </div>
+   </div>
+   <button class="topicline" id="queueToggle" aria-expanded="true"><span id="topicId"></span><strong id="topic"></strong><span class="spacer"></span><small id="queueRate"></small><small>学完自动记录</small><svg class="i down" aria-hidden="true"><use href="#i-down"/></svg></button>
+   <div id="queue"></div>
+  </div>
+  <div id="split" role="separator" tabindex="0" aria-label="拖动调节视频宽度，双击还原" aria-orientation="vertical"></div>
+  <div class="side">
+   <div class="chat">
+    <div class="bar"><svg class="i codex" aria-hidden="true"><use href="#i-codex"/></svg><h2 class="agentLabel">Codex</h2><span class="spacer"></span>
+     <button id="past" title="本课对话记录" aria-label="本课对话记录"><svg class="i past" aria-hidden="true"><use href="#i-past"/></svg></button>
+     <button id="newChat" title="新对话" aria-label="新对话"><svg class="i plus" aria-hidden="true"><use href="#i-plus"/></svg></button>
+     <div id="conversations" hidden></div>
+    </div>
+    <div id="feed" tabindex="0" aria-label="本课问答"></div>
+    <div class="composer">
+     <textarea id="question" aria-label="向 Codex 提问" maxlength="5000" rows="1" placeholder="向 Codex 提问…" title="回车发送，Shift + 回车换行。仅发送问题和本轮最近对话。"></textarea>
+     <button id="send" aria-label="发送问题" title="发送问题（回车）"><svg class="i go" aria-hidden="true"><use href="#i-go"/></svg></button>
+    </div>
+   </div>
+   <div id="divider" role="separator" tabindex="0" aria-label="拖动调整对话和笔记高度，双击还原" aria-orientation="horizontal"></div>
+   <div class="paper">
+    <div class="bar"><svg class="i note" aria-hidden="true"><use href="#i-note"/></svg><h2>课程笔记</h2><span id="num"></span><button class="openNotes" aria-label="打开笔记文件夹" title="打开本地笔记文件夹"><svg class="i folder" aria-hidden="true"><use href="#i-folder"/></svg></button></div>
+    <div class="writing"><textarea id="editor" placeholder="在这里写下笔记…" aria-label="本节课笔记" spellcheck="false"></textarea></div>
+    <div id="message" role="status" hidden></div>
+    <div class="actions"><span id="status" role="status"></span><button class="primary" id="save" title="⌘ S"><svg class="i save" aria-hidden="true"><use href="#i-save"/></svg>存入课程笔记</button></div>
+   </div>
+  </div>
+ </div>
+ <button id="quote" hidden><svg class="i note" aria-hidden="true"><use href="#i-note"/></svg>直接存入笔记</button>
+ <div id="mobileFoot"><button id="phonePrev"><svg class="i back" aria-hidden="true"><use href="#i-back"/></svg>上一课</button><button id="phoneBack">课程清单</button><button id="phoneNext">下一课<svg class="i right" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <div class="sheethead"><h2 id="sheetTitle"></h2><button id="sheetClose" aria-label="关闭"><svg class="i close" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+ <div id="sheetBody"></div><div id="sheetMessage" aria-live="polite" hidden></div><div id="sheetActions"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<template id="sceneSource"><img alt="" src="{{LAKE}}"></template>
+<script>
+'use strict';
+const boot={{SETTINGS}}, iconMap={{ICONS}};
+{{JS}}
+</script></body></html>

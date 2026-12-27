@@ -1,0 +1,28 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="base" x2=".26" y2="1"><stop stop-color="#fff3f8"/><stop offset=".58" stop-color="#ffd7e7"/><stop offset="1" stop-color="#ffbcd6"/></linearGradient>
+  <linearGradient id="leaf" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset=".94" stop-color="#fff2ea"/><stop offset="1" stop-color="#ffdbc9"/></linearGradient>
+  <linearGradient id="hot" x2=".28" y2=".95"><stop stop-color="#f786af"/><stop offset=".64" stop-color="#d94e83"/><stop offset="1" stop-color="#b82b62"/></linearGradient>
+  <linearGradient id="pencil" x2="1" y2="0"><stop stop-color="#f5a847"/><stop offset=".23" stop-color="#ffdc80"/><stop offset=".75" stop-color="#ffb348"/><stop offset="1" stop-color="#ed8f3d"/></linearGradient>
+  <filter id="drop" x="-.3" y="-.3" width="1.6" height="1.8"><feDropShadow dx="0" dy="17" stdDeviation="20" flood-color="#861a4b" flood-opacity=".21"/></filter>
+ </defs>
+ <rect x="94" y="94" width="836" height="836" rx="190" fill="url(#base)" stroke="#f1aac6" stroke-width="3"/>
+ <rect x="99" y="99" width="826" height="826" rx="186" fill="none" stroke="white" stroke-opacity=".55" stroke-width="5"/>
+ <g filter="url(#drop)">
+  <path fill="url(#hot)" d="M221 359Q367 326 507 411Q626 326 773 359Q799 361 799 383L813 711Q812 748 775 739Q645 699 544 763Q509 788 474 763Q350 705 224 739Q185 747 190 706L197 382Q200 362 221 359Z"/>
+  <path fill="#ffcabd" d="M218 353Q387 309 506 392Q627 309 766 340L781 701Q643 674 507 738Q377 674 216 701Z"/>
+  <path fill="url(#leaf)" d="M233 310Q381 275 504 375L506 716Q367 618 221 666Z"/>
+  <path fill="url(#leaf)" d="M507 374Q623 276 748 309L766 668Q651 639 507 716Z"/>
+  <path d="M506 374V709" stroke="#ffd7ce" stroke-width="8"/>
+  <path d="M566 424Q629 380 690 383M566 487Q629 443 692 446M566 550Q629 506 694 509M566 613Q620 571 676 574" fill="none" stroke="#ffbacd" stroke-width="19" stroke-linecap="round"/>
+  <path d="M336 412Q311 398 308 428L306 538Q307 568 332 558L431 515Q456 502 432 482Z" fill="url(#hot)"/>
+ </g>
+ <g transform="translate(711 151) rotate(22 0 245)" filter="url(#drop)">
+  <rect width="79" height="406" y="65" rx="6" fill="url(#pencil)" stroke="#e89350" stroke-width="3"/>
+  <rect y="36" width="79" height="98" rx="25" fill="#ef7098"/>
+  <rect x="-3" width="85" y="91" height="41" rx="6" fill="#fff9df" stroke="#f2b977" stroke-width="3"/>
+  <path d="M1 463L39 563L78 463Q60 444 51 463Q39 449 26 463Q14 450 1 463" fill="#ffe1bc"/>
+  <path d="M26 532L39 563L51 532Z" fill="#753c53"/>
+ </g>
+ <path d="M314 171Q321 224 370 229Q321 236 314 287Q307 236 258 229Q307 224 314 171" fill="#ed759e"/>
+</svg>
